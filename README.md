@@ -53,4 +53,4 @@ If an older Forsta extension identity is installed, disable/uninstall it once to
 
 See the built-in guide for details.
 
-The runtime is bundled and obfuscated; editable TypeScript is excluded. This is not a guarantee against reverse engineering. The download repository contains installation packages and release notes only. Dependency license notices are included in the extension.
+The download repository contains installation packages and release notes only. Dependency license notices are included in the extension.

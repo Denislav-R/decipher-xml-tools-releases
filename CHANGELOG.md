@@ -1,5 +1,17 @@
 # Release notes
 
+## 0.1.7 - 2026-12-02
+
+- **New Survey for Qualtrics/Forsta** (was FocusVision): goes straight to its template, asks **Disable Portal Editing?** (Yes adds `fullService="1"`), adds `fixedWidth="tight"` and lists the survey tag attributes alphabetically. It then offers to set up **Research Defender**.
+- **Research Defender** (also **insert Research Defender** in Utilities): pick your sample providers and give each a list number, pick the countries, say whether the project is on tes/emea, and check the survey_id. It adds the fingerprint block after `exec when="started"`, `tbc` for tes/emea, a `co` var when there are several countries, and a samplesource for each provider. Save the publishable key once with **Decipher: Set Template Keys**.
+- **New survey checks:** the Research Defender review note still in the survey (with a popup on every save until you remove it), a survey_id server that doesn't match the Research Defender node, a missing `private_key`, and a missing or non-standard `exec when="started"`.
+- **F8 sets things up for you** (each can be turned off under `decipher.f8` in Settings): standard cardsort attributes, `minRanks` for ranksort, the atm1d layout, the slider start position and the autosum total (pick **Skip** to leave one out, Escape to cancel); an `hAge` age-break question under "How old are you?" questions; a hidden `hAge` age from birth year (and month) questions; and `<style copy="NumericArrowsRange"/>` on number questions.
+- **New commands:** Make Choices / Groups / No Answers / Cases / Resource Tags Match Labels (Ctrl+Shift+3 to Ctrl+Shift+7), make Ordered list `<ol>`, Change Cols-Choices (swap), insert Age Breaks (hAge), insert Age from Date of Birth and add NumericArrowsRange.
+- All New Survey templates include the NumericArrowsRange style (sets min/max on the number arrows) and the standard `exec when="started"` block.
+- **insert Group Shuffle Function** now keeps the group where its first member was, and isn't added twice.
+- Make Number no longer adds `<style copy="forceMobile"/>`; the US Zipcode question's box is 5 characters; the Responsive Popup note gives your project's own `/survey/selfserve/…` path.
+- **Turn off this check** asks where: this file, this folder or everywhere. Per-rule levels (`decipher.surveyCheckLevels`) are in Settings again, and `&amp;` inside CDATA is now a warning with a quick fix.
+
 ## 0.1.6 - 2026-11-20
 
 - **Survey Issues** in the sidebar (the Decipher icon, now called **Decipher Tools**): one list of everything wrong in the survey you're looking at, XML errors, Python/JS mistakes and survey checks, with the line number. Click an entry to jump to it. After a save with errors it opens by itself and puts you straight back in the editor; set `decipher.issuesView.autoOpen` to `issues` (warnings too) or `never`. A number on the sidebar icon shows how many issues there are.
@@ -59,6 +71,6 @@
 - Include question/element generators, five client parsers, reusable lists, agency templates, styles, formatting, loops, mutators and utilities.
 - Include a searchable Markdown guide inside VS Code, with Sublime-to-VS Code keyboard and multi-cursor help.
 - Add optional daily GitHub release checks and **Decipher: Check for Updates**.
-- Ship a bundled, minified and obfuscated runtime, excluding editable TypeScript and source maps.
+- Ship a bundled runtime.
 
 QArts parity is deferred. PRF authoring is available; its parser is not included. Use VS Code's file encoding controls for legacy files. This release runs locally; update checks request GitHub release metadata only.
