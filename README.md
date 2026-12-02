@@ -1,6 +1,6 @@
 # Decipher XML Tools
 
-VS Code tools for authoring Decipher survey XML, with familiar Sublime shortcuts, question generators, client parsers, templates, reusable lists, formatting and completions.
+VS Code tools for authoring Decipher survey XML, with familiar Sublime shortcuts, question generators, survey parsing, templates, reusable lists, formatting and completions.
 
 ## Install
 
@@ -8,7 +8,7 @@ VS Code tools for authoring Decipher survey XML, with familiar Sublime shortcuts
 2. In VS Code open Extensions, select the `...` menu, choose **Install from VSIX**, and select the downloaded file.
 3. Reload if prompted. Open an XML document and use **Decipher: Open Guide** for the searchable shortcut reference and Sublime migration help.
 
-No custom keybindings file is needed. F1 opens the Decipher palette in focused `survey*.xml` XML editors and uses normal VS Code behavior elsewhere. Ctrl+1 creates rows, Ctrl+Alt+R makes radio questions, Ctrl+Alt+C makes checkboxes, and F8 parses the selected text or current question. Select your client with **Decipher: Change Survey Type (For Parsing)**; FocusVision uses the FV parser. Automatic save cleanup targets XML files containing `survey` in the basename. Those survey files indent with 2 spaces on Tab; change this with the `decipher.surveyTabSize` setting (`0` leaves it to VS Code).
+No custom keybindings file is needed. F1 opens the Decipher palette in focused `survey*.xml` XML editors and uses normal VS Code behavior elsewhere. Ctrl+1 creates rows, Ctrl+Alt+R makes radio questions, Ctrl+Alt+C makes checkboxes, and F8 parses the selected text or current question. Parsing uses **General** by default. Choose **None** with **Decipher: Change Survey Type (For Parsing)** to disable parsing for the current document. Automatic save cleanup targets XML files containing `survey` in the basename. Those survey files indent with 2 spaces on Tab; change this with the `decipher.surveyTabSize` setting (`0` leaves it to VS Code).
 
 ## Recommended settings for Sublime users
 
@@ -47,7 +47,6 @@ If an older Forsta extension identity is installed, disable/uninstall it once to
 
 ## Current limits
 
-- **QArts:** the QArts tools are not fully brought over from Sublime yet; some work differently or are missing.
 - **PRF:** you can write PRF surveys with the usual commands and completions, but PRF parsing is not available.
 - **Older file encodings:** files saved in an older encoding (such as ISO-8859-1) are opened and saved with VS Code's own encoding controls (click the encoding in the status bar).
 

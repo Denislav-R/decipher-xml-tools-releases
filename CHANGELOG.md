@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.1.8 - 2026-12-02
+
+- Removed the QArts commands and menu, Cint setups, OnePlatform virtual commands, Force Number Keys, and Save with Legacy Encoding.
+- Survey types are now **General** (the former FocusVision parser and the default) and **None** (disable parsing). Older survey type settings are read as General.
+- The `radio-values-unneeded` survey check is off by default. Enable it in Survey Check Levels.
+- **New survey checks:** an `<exit>` with `timeout=` but no `url=` (won't compile), a URL variable from `extraVariables` called like a function in Python, e.g. `list(x)` (crashes), a zip or post code asked as `<number>` (leading zeros are lost), and a row, col, choice or title that is only a `[pipe: ...]` without `alt` (data shows the raw pipe tag).
+- Making a question from a label without a title no longer moves the cursor to the top of the file. After a hidden question, the cursor sits right after it.
+
 ## 0.1.7 - 2026-12-02
 
 - **New Survey for Qualtrics/Forsta** (was FocusVision): goes straight to its template, asks **Disable Portal Editing?** (Yes adds `fullService="1"`), adds `fixedWidth="tight"` and lists the survey tag attributes alphabetically. It then offers to set up **Research Defender**.
